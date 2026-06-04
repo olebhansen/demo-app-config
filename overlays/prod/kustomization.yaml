@@ -6,15 +6,5 @@ resources:
 images:
   - name: demo-app
     newName: forgejo.intern.eigro.com/gitadmin/demo-app
-    newTag: bootstrap   # promotion gate: bump manually to a tag CI already built+pushed for test
-patches:
-  - target:
-      kind: HTTPRoute
-      name: demo-app
-    patch: |
-      - op: replace
-        path: /spec/parentRefs/0/name
-        value: prod-public
-      - op: replace
-        path: /spec/hostnames/0
-        value: hello.prod.eigro.com
+    newTag: 80c7be09147e2735a39ba0fa5d945fe30ccb18ab   # promotion gate: manually bumped to the tag CI built for test
+# HTTPRoute (hello.prod.eigro.com -> prod-public Gateway) re-added in platform Phase 5.

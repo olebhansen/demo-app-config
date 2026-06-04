@@ -7,14 +7,4 @@ images:
   - name: demo-app
     newName: forgejo.intern.eigro.com/gitadmin/demo-app
     newTag: 80c7be09147e2735a39ba0fa5d945fe30ccb18ab
-patches:
-  - target:
-      kind: HTTPRoute
-      name: demo-app
-    patch: |
-      - op: replace
-        path: /spec/parentRefs/0/name
-        value: test-public
-      - op: replace
-        path: /spec/hostnames/0
-        value: hello.test.eigro.com
+# HTTPRoute (hello.test.eigro.com -> test-public Gateway) re-added in platform Phase 5.

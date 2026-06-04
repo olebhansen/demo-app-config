@@ -3,5 +3,7 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
-  - httproute.yaml
+  # httproute.yaml is intentionally NOT deployed yet: the leaf clusters don't have
+  # the Gateway-API CRDs / per-cluster Gateway until platform Phase 5 (leaf ingress).
+  # Re-add it (and the overlay parentRef/hostname patches) once Phase 5 lands.
 # Image name/tag are set per overlay (overlays/<cluster>/kustomization.yaml).
