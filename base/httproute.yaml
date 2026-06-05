@@ -1,13 +1,17 @@
 # Per-cluster Gateway + hostname are set in each overlay (the parentRef name and
 # the hostname differ by cluster: <cluster>-public / hello.<cluster>.eigro.com).
-# Until the leaf Gateway exists (platform Phase 5) this route is simply unattached.
+# group/kind on parentRefs and group/kind/weight on backendRefs are spelled out
+# explicitly: the API server defaults them on the live object, so omitting them
+# leaves the ArgoCD app perpetually OutOfSync under server-side apply.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: demo-app
 spec:
   parentRefs:
-    - name: PLACEHOLDER-public
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: PLACEHOLDER-public
   hostnames:
     - PLACEHOLDER.eigro.com
   rules:
@@ -16,5 +20,8 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: demo-app
+        - group: ""
+          kind: Service
+          name: demo-app
           port: 80
+          weight: 1
