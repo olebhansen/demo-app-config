@@ -7,4 +7,21 @@ images:
   - name: demo-app
     newName: forgejo.intern.eigro.com/gitadmin/demo-app
     newTag: 80c7be09147e2735a39ba0fa5d945fe30ccb18ab
-# HTTPRoute (hello.test.eigro.com -> test-public Gateway) re-added in platform Phase 5.
+# Expose at hello.test.eigro.com via the test-public Gateway (ns gateway). The route
+# lives in ns demo-app and attaches cross-namespace (the listener allows from:All).
+patches:
+  - target:
+      group: gateway.networking.k8s.io
+      version: v1
+      kind: HTTPRoute
+      name: demo-app
+    patch: |-
+      - op: replace
+        path: /spec/parentRefs/0/name
+        value: test-public
+      - op: add
+        path: /spec/parentRefs/0/namespace
+        value: gateway
+      - op: replace
+        path: /spec/hostnames/0
+        value: hello.test.eigro.com

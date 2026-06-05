@@ -3,7 +3,8 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
-  # httproute.yaml is intentionally NOT deployed yet: the leaf clusters don't have
-  # the Gateway-API CRDs / per-cluster Gateway until platform Phase 5 (leaf ingress).
-  # Re-add it (and the overlay parentRef/hostname patches) once Phase 5 lands.
+  # Enabled in platform Phase 5/6 (leaf ingress is live). The base route carries
+  # PLACEHOLDER parentRef/hostname; each overlay patches them to the per-cluster
+  # <cluster>-public Gateway (ns gateway) and hello.<cluster>.eigro.com.
+  - httproute.yaml
 # Image name/tag are set per overlay (overlays/<cluster>/kustomization.yaml).
