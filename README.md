@@ -5,8 +5,8 @@ Deployment config (kustomize) for [demo-app], consumed by ArgoCD via the
 
 ```
 base/                 Deployment + Service + HTTPRoute (cluster-agnostic)
-overlays/test/        namespace demo-app, image tag (CI-bumped), hello.test.eigro.com
-overlays/prod/        namespace demo-app, image tag (manual promotion), hello.prod.eigro.com
+overlays/test/        namespace demo-app, image tag (CI-bumped), hello.test.apps.eigro.com
+overlays/prod/        namespace demo-app, image tag (manual promotion), hello.prod.apps.eigro.com
 ```
 
 - **test** `newTag` is bumped automatically by demo-app's CI on every push to main.
